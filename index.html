@@ -346,7 +346,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px;bord
       <div class="panel">
         <div class="row">
           <div><label class="lbl" for="fDate">Dato</label><input type="date" id="fDate" min="2026-12-01" max="2026-12-31"></div>
-          <div><label class="lbl" for="fTime">Starttidspunkt</label><input type="time" id="fTime" value="22:00"><p class="hint">Før kl. 09 giver Early Bird</p></div>
+          <div><label class="lbl" for="fTime">Starttidspunkt</label><input type="time" id="fTime" value="22:00"></div>
           <div><label class="lbl" for="fMet">Mødt via</label><select id="fMet"><option value="irl">I virkeligheden</option><option value="app">Datingapp</option><option value="some">Sociale medier</option></select><p class="hint">I virkeligheden giver Old School</p></div>
         </div>
         <div class="row r2">
@@ -413,8 +413,8 @@ const MAXB=4,GOAL=24,COLORS=['#ff5a6a','#f2b84b','#7fd6ee','#b69cff','#8fe3a8','
 const M=[
  ['classic','Classic','Almindeligt samleje',1],['backdoor','Backdoor','Analt samleje',4],['bj','Blowjob-play','Oralsex ved samleje',1],
  ['cim','Cum-In-Mouth','Udløsning i munden',3],['fia','Finger-In-Ass','Anal stimulation med en finger',1],['midbj','Mid-game BJ','BJ efter den har været i skeden',3],
- ['countdown','The Countdown','Hen over to forskellige datoer',2],['over25','Over 2.5 udløsninger','Minimum 3 udløsninger',3],['69','69\'eren','Gensidig oralsex samtidig',3],['orgasme','Kvindelig orgasme','Kvinden får en orgasme',3]];
-const AUTO=[['early','Early Bird','Samleje inden kl. 09.00',2],['oldschool','Old School','Mødt uden apps eller sociale medier',2],['santa',"Santa's Workshop",'Samleje efter en julefrokost',2]];
+ ['countdown','The Countdown','Hen over to forskellige datoer',2],['early','Early Bird','Samleje inden kl. 09.00',2],['over25','Over 2.5 udløsninger','Minimum 3 udløsninger',3],['69','69\'eren','Gensidig oralsex samtidig',3],['orgasme','Kvindelig orgasme','Kvinden får en orgasme',3]];
+const AUTO=[['oldschool','Old School','Mødt uden apps eller sociale medier',2],['santa',"Santa's Workshop",'Samleje efter en julefrokost',2]];
 const MP=Object.fromEntries([...M,...AUTO].map(m=>[m[0],m]));
 const MET={irl:'I virkeligheden',app:'Datingapp',some:'Sociale medier'},OCC={byen:'I byen',julefrokost:'Julefrokost',date:'Date',hjemme:'Hjemme',andet:'Andet'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -436,7 +436,7 @@ const nm=u=>(bakers[u]&&String(bakers[u].name||'').slice(0,24))||'Bager';
 const col=u=>{const c=bakers[u]&&bakers[u].color;return /^#[0-9a-f]{6}$/i.test(c||'')?c:'#a9c1b4'};
 const wcOf=u=>{const w=bakers[u]&&bakers[u].wildcard;return w&&okDate(w.date)?w:null};
 const wcValid=(u,d)=>{const w=wcOf(u);return !!(w&&w.date===d&&new Date(w.at)<new Date(d+'T00:00'))};
-const autoM=e=>{const a=[];if(/^\d\d:\d\d$/.test(e.time||'')&&e.time<'09:00')a.push('early');if(e.met==='irl')a.push('oldschool');if(e.occ==='julefrokost')a.push('santa');return a};
+const autoM=e=>{const a=[];if(e.met==='irl')a.push('oldschool');if(e.occ==='julefrokost')a.push('santa');return a};
 
 // ---------- login-hjælp ----------
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
